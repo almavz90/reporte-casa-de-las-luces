@@ -100,7 +100,7 @@
     <div class="lc-lights" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
     <p class="lc-eyebrow">Temporada navideña 2026 · Facebook e Instagram</p>
     <h1 class="lc-title">La Casa de las Luces: resultados de campañas</h1>
-    <p class="lc-lead" id="resumen-frase">Del <b data-draw="fecha" data-field="desde" data-source="resumen" data-row="0">—</b> al <b data-draw="fecha" data-field="hasta" data-source="resumen" data-row="0">—</b>, los anuncios de reconocimiento llegaron a <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="alcance" data-row="0">—</b> personas y en total los anuncios se mostraron <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="impresiones" data-row="0">—</b> veces, con una inversión de <b data-draw="kpi" data-fmt="mxn" data-source="resumen" data-field="gastado" data-row="0">—</b>. Además, <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="conversaciones" data-row="0">—</b> personas ya escribieron por mensaje.</p>
+    <p class="lc-lead" id="resumen-frase">Del <b data-draw="fecha" data-field="desde" data-source="resumen" data-row="0">—</b> al <b data-draw="fecha" data-field="hasta" data-source="resumen" data-row="0">—</b>, los anuncios llegaron a <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="alcance" data-row="0">—</b> personas distintas y se mostraron <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="impresiones" data-row="0">—</b> veces, con una inversión de <b data-draw="kpi" data-fmt="mxn" data-source="resumen" data-field="gastado" data-row="0">—</b>. Además, <b data-draw="kpi" data-fmt="int" data-source="resumen" data-field="conversaciones" data-row="0">—</b> personas ya escribieron por mensaje.</p>
   </header>
 
   <section id="objetivo" class="lc-read">
@@ -122,17 +122,12 @@
         <div class="lc-card" id="card-alcance">
           <p class="lc-card-label">Personas alcanzadas</p>
           <p class="lc-card-num" data-draw="kpi" data-fmt="int" data-source="resumen" data-field="alcance" data-row="0">—</p>
-          <p class="lc-card-note">Personas distintas que vieron los anuncios de reconocimiento de La Casa de las Luces desde el inicio. Quien vio varias campañas cuenta una sola vez.</p>
+          <p class="lc-card-note">Personas distintas que vieron algún anuncio de las campañas activas de La Casa de las Luces desde el inicio. Quien vio varios anuncios cuenta una sola vez.</p>
         </div>
         <div class="lc-card" id="card-impresiones">
           <p class="lc-card-label">Veces que se mostraron los anuncios</p>
           <p class="lc-card-num" data-draw="kpi" data-fmt="int" data-source="resumen" data-field="impresiones" data-row="0">—</p>
           <p class="lc-card-note">Todas las veces que aparecieron los anuncios en Facebook e Instagram, sumando todas las campañas.</p>
-        </div>
-        <div class="lc-card" id="card-costo-mil">
-          <p class="lc-card-label">Costo por cada mil personas alcanzadas</p>
-          <p class="lc-card-num" data-draw="kpi" data-fmt="mxn" data-source="resumen" data-field="costo_mil_alcance" data-row="0">—</p>
-          <p class="lc-card-note">Lo que costó que mil personas vieran los anuncios de reconocimiento. Entre más bajo, mejor.</p>
         </div>
       </div>
     </section>
@@ -450,7 +445,7 @@
 
   <details class="lc-foot" id="notas">
     <summary>Cómo leer estos números</summary>
-    <p>Los datos de campañas vienen del Administrador de anuncios de Meta y los de la página, de las estadísticas de Meta Business Suite; se actualizan una vez al día. El alcance acumulado cuenta personas distintas en todo el periodo, sin repetir a quien vio más de una campaña de alcance. El alcance por día sí suma las campañas, así que alguien puede contarse en más de una. Las conversaciones son mensajes iniciados desde un anuncio; todavía no se mide cuántas terminan en visita o compra en sucursal. Los promedios "con campañas" cuentan desde el primer día de campaña.</p>
+    <p>Los datos de campañas vienen del Administrador de anuncios de Meta y los de la página, de las estadísticas de Meta Business Suite; se actualizan una vez al día. Las personas alcanzadas en el acumulado son personas distintas que vieron algún anuncio de las campañas activas, según la fila de totales del Administrador de anuncios; quien vio varios anuncios cuenta una sola vez. El alcance por día y la tabla por campaña suman las campañas de alcance, así que ahí alguien puede contarse más de una vez. Las conversaciones son mensajes iniciados desde un anuncio; todavía no se mide cuántas terminan en visita o compra en sucursal. Los promedios "con campañas" cuentan desde el primer día de campaña.</p>
   </details>
 </div>
 
@@ -562,17 +557,16 @@ dash.calc('mensajes_dia', {
 
 dash.calc('por_campana', {
   title: 'Resultados por campaña',
-  description: 'Inversión, resultado y costo acumulados de cada campaña. Las campañas de alcance se muestran juntas: su resultado suma el alcance único de cada una y el costo es por cada 1,000 personas alcanzadas. Si está cargado el alcance único del periodo, se usa ese.',
-  inputs: ['diario', 'campanas', 'alcance_unico'],
-  fn: (diario, campanas, alcanceUnico) => {
+  description: 'Inversión, resultado y costo acumulados de cada campaña. Las campañas de alcance se muestran juntas: su resultado suma el alcance único de cada una y el costo es por cada 1,000 personas alcanzadas.',
+  inputs: ['diario', 'campanas'],
+  fn: (diario, campanas) => {
     const n = (v) => (v === null || v === undefined || v === '' ? 0 : +v);
     const r2 = (v) => Math.round(v * 100) / 100;
     const juntar = (filas) => {
       const alc = filas.filter((r) => r.costo_por === '1,000 personas');
       if (alc.length < 2) return filas;
       const gastado = r2(alc.reduce((a, r) => a + r.gastado, 0));
-      const unico = (alcanceUnico || []).filter((r) => r.alcance).sort((a, b) => (a.hasta < b.hasta ? 1 : -1))[0];
-      const resultado = unico ? n(unico.alcance) : alc.reduce((a, r) => a + r.resultado, 0);
+      const resultado = alc.reduce((a, r) => a + r.resultado, 0);
       const junta = {campana: 'Alcance (todas las campañas)', gastado: gastado, resultado: resultado, unidad: 'personas alcanzadas',
         costo: resultado ? r2((gastado / resultado) * 1000) : null, costo_por: '1,000 personas'};
       return [junta].concat(filas.filter((r) => r.costo_por !== '1,000 personas'));
